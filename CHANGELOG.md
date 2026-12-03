@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `CLAUDE.md` carries the eDefense engineering rules: no deprecated components, always follow the guides, Semantic Versioning `MAJOR.MINOR.PATCH` and the PR workflow (see `guides/claude-md-standard.md` in the Documentation repo).
+
 ### Planned
 - Product detail pages
 - Customer testimonials section
