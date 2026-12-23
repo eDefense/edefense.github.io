@@ -1,6 +1,5 @@
 # eDefense Systems - Official Website
 
-![Build Status](https://img.shields.io/github/actions/workflow/status/edefense/edefense.github.io/deploy.yml?branch=main)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Last Commit](https://img.shields.io/github/last-commit/edefense/edefense.github.io)
 
@@ -37,7 +36,7 @@ Official static website for **eDefense Systems** - a cybersecurity company speci
 
 ### Build & Deployment
 - **GitHub Pages** - Static site hosting (free, HTTPS enabled)
-- **GitHub Actions** - Automated CI/CD pipeline
+- **GitHub Actions** - Monthly cleanup of failed workflow runs (`cleanup.yml`); GitHub Pages builds the site itself
 - **npm** - Dependency management (if using build tools)
 
 ### Quality Assurance
@@ -81,17 +80,18 @@ npx http-server -p 8000
 ### Deployment
 
 ```bash
-# 1. Stage changes
-git add .
+# 1. Work on a feature branch (never commit to main)
+git checkout -b docs/update-product-descriptions
 
-# 2. Commit with descriptive message
-git commit -m "Update product descriptions"
+# 2. Commit and push
+git commit -am "Update product descriptions"
+git push -u origin HEAD
 
-# 3. Push to GitHub
-git push origin main
+# 3. Open a pull request and merge it
+gh pr create
 
-# 4. GitHub Actions automatically deploys to GitHub Pages
-# Check deployment status in "Actions" tab
+# 4. GitHub Pages publishes main (branch main, folder /) on its own
+# Check the "pages build and deployment" run in the "Actions" tab
 # Site updates in 1-5 minutes at https://edefense.github.io
 ```
 
@@ -112,13 +112,11 @@ edefense.github.io/
 │   └── icons/             # Icon assets
 ├── .github/
 │   ├── workflows/
-│   │   └── deploy.yml     # GitHub Actions CI/CD
-│   └── copilot/
-│       ├── code-reviewer.agent.md
-│       ├── security-reviewer.agent.md
-│       ├── best-practice-advisor.agent.md
-│       ├── doc-maintainer.agent.md
-│       └── quality-engineer.agent.md
+│   │   └── cleanup.yml    # Monthly cleanup of failed workflow runs
+│   ├── dependabot.yml
+│   ├── copilot-instructions.md
+│   └── instructions/
+│       └── best-practice-advisor.instructions.md
 ├── .gitignore              # Git ignore rules
 ├── CNAME                   # Custom domain (if applicable)
 ├── README.md               # This file

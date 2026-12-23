@@ -12,7 +12,7 @@ Open `index.html` or serve the folder, e.g. `python -m http.server 8000`.
 
 ## Rules
 
-- Pushes to `main` deploy the live site (GitHub Actions `deploy.yml`). Never commit to `main` directly — use a feature branch and PR.
+- Pushes to `main` deploy the live site (GitHub Pages builds `main` itself; there is no deploy workflow). Never commit to `main` directly — use a feature branch and PR.
 - **Do not edit or delete `CNAME`** — it would break the custom domain.
 - When pages or products are added, update `sitemap.xml` and `CHANGELOG.md`.
 - Keep the site static and dependency-light; no secrets, tracking keys or personal data in the repo.
