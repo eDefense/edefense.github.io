@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README: the build badge pointed at a `deploy.yml` workflow that does not exist. GitHub Pages builds the site from `main` itself, so the badge is gone. The project tree, the deployment steps (now feature branch and PR) and `CLAUDE.md` now match the real `.github` folder.
 
 ### Changed
+- `CLAUDE.md`: the Installation, User and Configuration Guide and their screenshots are kept up to date with every change (eDefense standard `v2`).
 - `CLAUDE.md` carries the eDefense engineering rules: no deprecated components, always follow the guides, Semantic Versioning `MAJOR.MINOR.PATCH` and the PR workflow (see `guides/claude-md-standard.md` in the Documentation repo).
 
 ### Planned
